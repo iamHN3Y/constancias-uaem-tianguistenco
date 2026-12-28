@@ -35,17 +35,21 @@ def decimal_a_letra(valor: float) -> str:
     9.2 → 'nueve punto dos'
     10.0 → 'diez'  (sin decimal)
     8.45 → 'ocho punto cuarenta y cinco'  (lee los decimales como entero)
+    9.05 → 'nueve punto cero cinco'  (sin el cero se leería como 9.5)
     """
     if valor != valor:  # NaN
         return ""
-    entero = int(valor)
-    decimal = round((valor - entero) * 100)
+    # Se redondea antes de separar: 9.999 es 'diez', no 'nueve punto diez'.
+    entero, decimal = divmod(round(valor * 100), 100)
     if decimal == 0:
         return num2words(entero, lang="es")
     # Si el decimal es múltiplo de 10, leemos solo el dígito significativo
     if decimal % 10 == 0:
         decimal //= 10
-    return f"{num2words(entero, lang='es')} punto {num2words(decimal, lang='es')}"
+        cero = ""
+    else:
+        cero = "cero " if decimal < 10 else ""
+    return f"{num2words(entero, lang='es')} punto {cero}{num2words(decimal, lang='es')}"
 
 
 def numero_a_ordinal_texto(n: int) -> str:
@@ -113,7 +117,9 @@ def fecha_a_texto_largo(d: date) -> str:
     if d.day == 1:
         return (f"al primer día del mes de {MESES[d.month - 1]} "
                 f"del año {entero_a_letra(d.year)}")
-    return (f"a los {entero_a_letra(d.day)} días del mes de "
+    # Ante sustantivo, «uno» se acorta: «veintiún días», «treinta y un días».
+    dia = {21: "veintiún", 31: "treinta y un"}.get(d.day) or entero_a_letra(d.day)
+    return (f"a los {dia} días del mes de "
             f"{MESES[d.month - 1]} del año {entero_a_letra(d.year)}")
 
 

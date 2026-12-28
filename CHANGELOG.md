@@ -2,6 +2,12 @@
 
 Cambios relevantes para quien usa o mantiene el sistema, del más reciente al más antiguo. Cada entrada corresponde a un commit en `main`. Al hacer un cambio, agrega una entrada nueva arriba con la fecha.
 
+## 2026-12-28 — Promedios y fechas en letra
+
+### Correcciones
+- Los promedios como 9.05 se escribían «nueve punto cinco», que se lee como 9.5. Ahora se escriben «nueve punto cero cinco». Conviene revisar las constancias ya entregadas con promedios de ese tipo (de .01 a .09).
+- La fecha de expedición de los días 21 y 31 decía «veintiuno días» y «treinta y uno días». Ahora dice «veintiún días» y «treinta y un días».
+
 ## 2026-11-11 — Documentación técnica, operación y mejoras futuras
 
 ### Interfaz

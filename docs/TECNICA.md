@@ -380,7 +380,7 @@ La lista completa con ejemplos reales está en la guía integrada `/ayuda/campos
 
 ### 8.5 Promedios
 
-«Promedio general 8.6 (ocho punto seis)». `decimal_a_letra` lee los decimales como entero (8.45 → «ocho punto cuarenta y cinco»; 8.50 → «ocho punto cinco»; 10.0 → «diez»). Acepta coma decimal; valores no numéricos dejan la línea vacía.
+«Promedio general 8.6 (ocho punto seis)». `decimal_a_letra` lee los decimales como entero (8.45 → «ocho punto cuarenta y cinco»; 8.50 → «ocho punto cinco»; 9.05 → «nueve punto cero cinco»; 10.0 → «diez»). Acepta coma decimal; valores no numéricos dejan la línea vacía.
 
 ### 8.6 Nuevo ingreso
 

@@ -150,9 +150,22 @@ def test_genero():
     assert derivar.interesado_frase("f") == "de la interesada"
 
 
+def test_fecha_larga_acorta_uno_ante_dias():
+    assert derivar.fecha_a_texto_largo(date(2026, 5, 21)).startswith("a los veintiún días del mes de mayo")
+    assert derivar.fecha_a_texto_largo(date(2026, 5, 31)).startswith("a los treinta y un días del mes de mayo")
+    assert derivar.fecha_a_texto_largo(date(2026, 5, 22)).startswith("a los veintidós días")
+    assert derivar.fecha_a_texto_largo(date(2026, 5, 1)).startswith("al primer día")
+
+
 def test_decimal_a_letra():
     assert derivar.decimal_a_letra(9.2) == "nueve punto dos"
     assert derivar.decimal_a_letra(10.0) == "diez"
+    assert derivar.decimal_a_letra(8.45) == "ocho punto cuarenta y cinco"
+    assert derivar.decimal_a_letra(8.5) == "ocho punto cinco"
+    # El cero del primer decimal se lee: 9.05 no es 9.5.
+    assert derivar.decimal_a_letra(9.05) == "nueve punto cero cinco"
+    assert derivar.decimal_a_letra(8.01) == "ocho punto cero uno"
+    assert derivar.decimal_a_letra(9.999) == "diez"
 
 
 def test_normalizar_genero():
